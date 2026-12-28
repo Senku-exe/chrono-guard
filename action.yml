@@ -1,0 +1,21 @@
+name: "chrono-guard"
+description: "Deterministic flaky-test root-cause analyzer with Wilson score confidence intervals and runtime drift detection for CI."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to chrono-guard"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run chrono-guard
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        chrono-guard $TOOL_ARGS
